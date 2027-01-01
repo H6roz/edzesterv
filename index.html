@@ -116,6 +116,7 @@ button.day{text-align:left;height:100%;width:100%}
 .more{display:block;margin:0 auto;height:44px;padding:0 14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .empty{margin:28px 0 10px;text-align:center;font-size:17px}
 #abbox{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:15px;font-weight:600}
+#ldd h3{margin:14px 0 6px;padding-top:14px;border-top:1px solid var(--line);font-size:16px;font-weight:800}#ldhow{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45;color:var(--soft);-webkit-user-select:text;user-select:text}
 #exrows{display:grid;gap:8px}
 .er{display:grid;grid-template-columns:minmax(0,1fr) 92px 30px;gap:6px;align-items:center}
 .er textarea,.er input{width:100%;min-height:44px;border:2px solid var(--line);border-radius:20px;background:none;color:inherit;font:600 16px/1.25 "Inter Tight",Inter,sans-serif;outline:0}
@@ -177,7 +178,21 @@ fieldset{border:0;margin:16px 0 0;padding:0}
 <div class="pair"><button class="main line" id="lplanb">Betervezem</button><button class="main" id="lsave">Megvolt</button></div></div><button class="del" id="ldel">Törlés</button></div>
 <div id="bodyd" class="dlg" role="dialog" aria-labelledby="btitle" tabindex="-1" hidden><h2 id="btitle"></h2><div id="brows"></div><p class="err" id="berr" role="alert"></p><button class="main" id="bsave">Mentés</button></div>
 <div id="exd" class="dlg" role="dialog" aria-labelledby="extitle" tabindex="-1" hidden><h2 id="extitle"></h2><div id="exrows"></div><button id="exadd" aria-label="Új gyakorlat"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><p class="err" id="exerr" role="alert"></p><div class="pair"><button class="main line" id="exone">Csak erre a napra</button><button class="main" id="exall"></button></div><button class="del" id="exclose">Mégse</button></div>
-<div id="ldd" class="dlg" role="dialog" aria-labelledby="ldtitle" tabindex="-1" hidden><h2 id="ldtitle">Fájlbetöltés</h2><p>Válaszd ki a Claude által írt fájlt, vagy másold be a szövegét.</p><button class="main line" id="ldpick" style="margin:0 0 10px">Fájl kiválasztása</button><input type="file" id="ldfile" accept=".txt,.json,text/plain,application/json" aria-label="Edzésterv fájl" hidden><textarea id="ldtext" aria-label="Edzésterv szövege" placeholder="Ide másold a szöveget" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="err" id="lderr" role="status"></p><button class="main" id="ldgo">Betöltés</button><button class="del" id="ldclose">Mégse</button></div>
+<div id="ldd" class="dlg" role="dialog" aria-labelledby="ldtitle" tabindex="-1" hidden><h2 id="ldtitle">Fájlbetöltés</h2><p>Válaszd ki a Claude vagy más AI által írt fájlt, vagy másold be a szövegét.</p><button class="main line" id="ldpick" style="margin:0 0 10px">Fájl kiválasztása</button><input type="file" id="ldfile" accept=".txt,.json,text/plain,application/json" aria-label="Edzésterv fájl" hidden><textarea id="ldtext" aria-label="Edzésterv szövege" placeholder="Ide másold a szöveget" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="err" id="lderr" role="status"></p><button class="main" id="ldgo">Betöltés</button><button class="del" id="ldclose">Mégse</button><h3>Ezt mondd az AI-nak</h3><div id="ldhow">Írd meg az edzéstervemet egy .txt fájlban, pontosan ebben a formában, más szöveg nélkül:
+
+[Felsőtest A]
+Lehúzás 3x8-10
+Oldalemelés 3x10-15
+
+[Terv]
+2027-03-01 Felsőtest A, 50 perc
+2027-03-02 Bicikli, 45 perc, 15 km
+
+[Célok]
+2027-03-01 súlyzós 3, bicikli 30 km
+2027-03 súlyzós 12
+
+Ez csak minta, a saját tervemmel töltsd ki. Típusok: Felsőtest és Alsótest (A vagy B, mindegyikhez külön gyakorlatlista), Futás, Bicikli, Nyújtás, Pihenés. Egy napon egy típus csak egyszer lehet. A céloknál a teljes dátum a hét hétfője, az év és hónap a havi cél. Súlyt ne írj bele.</div></div>
 <div id="rsd" class="dlg" role="alertdialog" aria-labelledby="rstitle" tabindex="-1" hidden><h2 id="rstitle">Biztosan törölsz mindent?</h2><p>Törlődik az összes edzés, súly, gyakorlatlista, cél és testadat. Előtte érdemes biztonsági mentést készíteni.</p><div class="pair"><button class="main line" id="rsno">Mégse</button><button class="main" id="rsyes">Igen, törlöm</button></div></div>
 <div id="mkd" class="dlg" role="dialog" aria-labelledby="mktitle" tabindex="-1" hidden><h2 id="mktitle">Biztonsági mentés</h2><p>Másold ki, és tedd el egy jegyzetbe. Visszatöltéshez illeszd be ide a korábban elmentett szöveget.</p><textarea id="mktext" aria-label="Mentés szövege" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="err" id="mkerr" role="status"></p><button class="main" id="mkcopy">Másolás</button><div class="sub"><button id="mkload">Visszatöltés</button><button id="mkclose">Bezárás</button></div></div>
 <div id="goal" class="dlg" role="dialog" aria-labelledby="gtitle" tabindex="-1" hidden><h2 id="gtitle">Heti cél</h2><div id="grows"></div><p class="err" id="gerr" role="alert"></p><button class="main" id="gsave">Mentés</button><div class="sub"><button id="gnow">Ugrás a mostani hétre</button><button id="gdel">Cél törlése</button></div></div>
