@@ -82,7 +82,7 @@ nav button{height:44px;min-width:44px;display:grid;place-items:center;border-rad
 #note{margin:2px 0;font-size:13px;color:var(--soft)}
 </style>
 <style>
-#month{position:absolute;inset:0;display:grid;align-content:start;justify-content:center;grid-template-columns:repeat(7,min(calc((100% - 48px)/7),7.4vh,58px));gap:7px 8px;padding-top:4px}
+#month{position:absolute;inset:0 0 74px;display:grid;align-content:center;justify-content:center;grid-template-columns:repeat(7,min(calc((100% - 48px)/7),7.4vh,58px));gap:7px 8px;padding-top:4px}
 #body{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;text-align:left}
 #body span{height:66px;border:2px solid var(--ink);border-radius:20px;padding:8px 11px 0 13px;font-size:13px;line-height:1.2;font-weight:600;color:var(--soft)}
 #body b{display:block;margin-top:3px;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}#body em{display:flex;justify-content:space-between;font-style:normal}#body small{font-size:13px;color:var(--ink)}
@@ -112,12 +112,24 @@ button.day{text-align:left;height:100%;width:100%}
 .ex label:focus-within{border-color:var(--ink)}.ex label.bad{border-color:#e5484d}
 .ex input{width:100%;border:0;outline:0;padding:0;background:none;color:var(--ink);font:700 16px/1 "Inter Tight",Inter,sans-serif;text-align:right}
 .ex input::placeholder{color:#78756b;opacity:1;font-weight:500}
+#day:not([data-fit="0"]) .sess{margin:2px 0 10px}
+#day:not([data-fit="0"]) .top{padding-bottom:3px}
+#day:not([data-fit="0"]) .tick{min-height:44px;padding:3px 0}
+#day:not([data-fit="0"]) .tick small{display:inline;margin-left:6px;white-space:nowrap}
+#day:not([data-fit="0"]) .acts{margin-top:8px}#day:not([data-fit="0"]) .acts button{height:44px}
+#day[data-fit="2"] .tick,#day[data-fit="3"] .tick,#day[data-fit="4"] .tick{min-height:38px;padding:2px 0;font-size:15px;line-height:1.15}
+#day[data-fit="2"] .ex label,#day[data-fit="3"] .ex label,#day[data-fit="4"] .ex label{height:34px}
+#day[data-fit="3"] .tick,#day[data-fit="4"] .tick{min-height:32px;padding:1px 0;font-size:14px;line-height:1.1}#day[data-fit="3"] .tick small,#day[data-fit="4"] .tick small{font-size:13px}
+#day[data-fit="3"] .tick i,#day[data-fit="4"] .tick i{width:24px;height:24px}#day[data-fit="3"] .ex label,#day[data-fit="4"] .ex label{height:30px}
+#day[data-fit="3"] .acts,#day[data-fit="4"] .acts{margin-top:5px}#day[data-fit="3"] .acts button,#day[data-fit="4"] .acts button{height:40px}#day[data-fit="3"] .ttl,#day[data-fit="4"] .ttl{min-height:42px}#day[data-fit="4"]{padding-bottom:0}
+#day[data-fit="4"] .tick{min-height:27px;font-size:13px}#day[data-fit="4"] .tick span{display:flex;min-width:0;overflow:hidden;white-space:nowrap}#day[data-fit="4"] .ex label{height:26px}#day[data-fit="4"] .acts button{height:36px}#day[data-fit="4"] .sess{margin:0 0 4px}
+.tight #bar{display:none}
 .hint{margin:12px 0 4px;font-size:15px;color:var(--soft)}
 .acts{display:flex;gap:10px;margin-top:12px}.acts button{flex:1;height:48px;border-radius:24px;border:2px solid var(--ink);font-weight:700;font-size:15px}.acts .fin{background:var(--ink);color:var(--bg)}
 .more{display:block;margin:0 auto;height:44px;padding:0 14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .empty{margin:28px 0 10px;text-align:center;font-size:17px}
 #abbox{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:15px;font-weight:600}
-#ldd h3{margin:14px 0 6px;padding-top:14px;border-top:1px solid var(--line);font-size:16px;font-weight:800}#ldhow{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45;color:var(--soft);-webkit-user-select:text;user-select:text}
+#ldd{top:8px;max-height:calc(100% - 16px);padding:14px 16px}#ldd h2{margin-bottom:6px;font-size:20px}#ldd p{margin-bottom:6px;font-size:14px}#ldd .main{height:46px;margin-top:6px}#ldd #ldtext{height:clamp(48px,11vh,110px);padding:8px 12px;display:block}#ldd h3{margin:10px 0 4px;padding-top:8px;border-top:1px solid var(--line);font-size:16px;font-weight:800}#ldhow{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(12px,1.95vh,14px);line-height:1.35;color:var(--soft);-webkit-user-select:text;user-select:text}
 #exrows{display:grid;gap:8px}
 .er{display:grid;grid-template-columns:minmax(0,1fr) 92px 30px;gap:6px;align-items:center}
 .er textarea,.er input{width:100%;min-height:44px;border:2px solid var(--line);border-radius:20px;background:none;color:inherit;font:600 16px/1.25 "Inter Tight",Inter,sans-serif;outline:0}
@@ -126,7 +138,10 @@ button.day{text-align:left;height:100%;width:100%}
 .er ::placeholder{color:#78756b;opacity:1;font-weight:500}
 .er button{width:30px;height:44px;display:grid;place-items:center;color:var(--soft)}
 @media(max-width:360px){#exd{padding:14px}.er{grid-template-columns:minmax(0,1fr) 76px 26px;gap:5px}.er button{width:26px}.er textarea{padding:10px 9px}.er input{padding:0 2px;letter-spacing:-.03em}}
-#exadd{width:44px;height:44px;margin:10px auto 0;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%}#exadd:active{background:var(--ink);color:var(--bg)}
+#exadd{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%}.erf{display:flex;justify-content:space-between;margin-top:10px}#exclose{height:44px;padding:0 12px;font-weight:600}#exd .main{margin-top:10px}
+#exd[data-fit="1"],#exd[data-fit="2"]{padding:12px 14px;top:8px;max-height:calc(100% - 16px)}#exd[data-fit="1"] #exrows,#exd[data-fit="2"] #exrows{gap:4px}#exd[data-fit="1"] h2,#exd[data-fit="2"] h2{margin-bottom:8px;font-size:20px}#exd[data-fit="1"] textarea,#exd[data-fit="2"] textarea{min-height:36px;padding:5px 10px;line-height:1.15}#exd[data-fit="1"] input,#exd[data-fit="2"] input{min-height:36px}#exd[data-fit="1"] .er button,#exd[data-fit="2"] .er button{height:36px}
+#exd[data-fit="2"] textarea{white-space:nowrap;text-overflow:ellipsis;height:36px!important}#exd[data-fit="2"] .erf{margin-top:6px}#exd[data-fit="2"] .main{min-height:44px;margin-top:6px}
+#exadd:active{background:var(--ink);color:var(--bg)}
 #exd .main{height:auto;min-height:52px;padding:6px 10px;line-height:1.2}
 </style>
 <div class="stage"><ol id="week" class="wait"></ol><div id="month" hidden></div><button id="body" hidden></button><div id="day" hidden></div></div>
@@ -179,21 +194,16 @@ fieldset{border:0;margin:16px 0 0;padding:0}
 <fieldset><legend>Milyen volt?</legend><div id="feel"></div></fieldset><p class="err" id="lerr" role="alert"></p>
 <div class="pair"><button class="main line" id="lplanb">Betervezem</button><button class="main" id="lsave">Megvolt</button></div></div><button class="del" id="ldel">Törlés</button></div>
 <div id="bodyd" class="dlg" role="dialog" aria-labelledby="btitle" tabindex="-1" hidden><h2 id="btitle"></h2><div id="brows"></div><p class="err" id="berr" role="alert"></p><button class="main" id="bsave">Mentés</button></div>
-<div id="exd" class="dlg" role="dialog" aria-labelledby="extitle" tabindex="-1" hidden><h2 id="extitle"></h2><div id="exrows"></div><button id="exadd" aria-label="Új gyakorlat"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><p class="err" id="exerr" role="alert"></p><div class="pair"><button class="main line" id="exone">Csak erre a napra</button><button class="main" id="exall"></button></div><button class="del" id="exclose">Mégse</button></div>
-<div id="ldd" class="dlg" role="dialog" aria-labelledby="ldtitle" tabindex="-1" hidden><h2 id="ldtitle">Fájlbetöltés</h2><p>Válaszd ki a Claude vagy más AI által írt fájlt, vagy másold be a szövegét.</p><button class="main line" id="ldpick" style="margin:0 0 10px">Fájl kiválasztása</button><input type="file" id="ldfile" accept=".txt,.json,text/plain,application/json" aria-label="Edzésterv fájl" hidden><textarea id="ldtext" aria-label="Edzésterv szövege" placeholder="Ide másold a szöveget" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="err" id="lderr" role="status"></p><button class="main" id="ldgo">Betöltés</button><button class="del" id="ldclose">Mégse</button><h3>Ezt mondd az AI-nak</h3><div id="ldhow">Írd meg az edzéstervemet egy .txt fájlban, pontosan ebben a formában, más szöveg nélkül:
-
+<div id="exd" class="dlg" role="dialog" aria-labelledby="extitle" tabindex="-1" hidden><h2 id="extitle"></h2><div id="exrows"></div><div class="erf"><button id="exadd" aria-label="Új gyakorlat"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><button id="exclose">Mégse</button></div><p class="err" id="exerr" role="alert"></p><div class="pair"><button class="main line" id="exone">Csak erre a napra</button><button class="main" id="exall"></button></div></div>
+<div id="ldd" class="dlg" role="dialog" aria-labelledby="ldtitle" tabindex="-1" hidden><h2 id="ldtitle">Fájlbetöltés</h2><p>Válaszd ki a Claude vagy más AI által írt fájlt, vagy másold be a szövegét.</p><button class="main line" id="ldpick" style="margin:0 0 10px">Fájl kiválasztása</button><input type="file" id="ldfile" accept=".txt,.json,text/plain,application/json" aria-label="Edzésterv fájl" hidden><textarea id="ldtext" aria-label="Edzésterv szövege" placeholder="Ide másold a szöveget" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="err" id="lderr" role="status"></p><div class="pair"><button class="main line" id="ldclose">Mégse</button><button class="main" id="ldgo">Betöltés</button></div><h3>Ezt mondd az AI-nak</h3><div id="ldhow">Írd meg az edzéstervemet egy .txt fájlban, pontosan ebben a formában, más szöveg nélkül:
 [Felsőtest A]
 Lehúzás 3x8-10
-Oldalemelés 3x10-15
-
 [Terv]
 2027-03-01 Felsőtest A, 50 perc
 2027-03-02 Bicikli, 45 perc, 15 km
-
 [Célok]
 2027-03-01 súlyzós 3, bicikli 30 km
 2027-03 súlyzós 12
-
 Ez csak minta, a saját tervemmel töltsd ki. Típusok: Felsőtest és Alsótest (A vagy B, mindegyikhez külön gyakorlatlista), Futás, Bicikli, Nyújtás, Pihenés. Egy napon egy típus csak egyszer lehet. A céloknál a teljes dátum a hét hétfője, az év és hónap a havi cél. Súlyt ne írj bele.</div></div>
 <div id="rsd" class="dlg" role="alertdialog" aria-labelledby="rstitle" tabindex="-1" hidden><h2 id="rstitle">Biztosan törölsz mindent?</h2><p>Törlődik az összes edzés, súly, gyakorlatlista, cél és testadat. Előtte érdemes biztonsági mentést készíteni.</p><div class="pair"><button class="main line" id="rsno">Mégse</button><button class="main" id="rsyes">Igen, törlöm</button></div></div>
 <div id="mkd" class="dlg" role="dialog" aria-labelledby="mktitle" tabindex="-1" hidden><h2 id="mktitle">Biztonsági mentés</h2><p>Másold ki, és tedd el egy jegyzetbe. Visszatöltéshez illeszd be ide a korábban elmentett szöveget.</p><textarea id="mktext" aria-label="Mentés szövege" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="err" id="mkerr" role="status"></p><button class="main" id="mkcopy">Másolás</button><div class="sub"><button id="mkload">Visszatöltés</button><button id="mkclose">Bezárás</button></div></div>
@@ -342,11 +352,11 @@ const name=()=>dv>=0?D[dv]:mview?'Havi áttekintés':'Heti edzésterv';
 function share(w,i,k){const mn=x=>w.log[i+x]?w.log[i+x].min:w.plan[i+x]?.min||0,m=w.days[i].map(mn).filter(Boolean),own=mn(k);return own||(m.length?m.reduce((a,b)=>a+b)/m.length:1)}
 function draw(){
  base=new Date();
- const day=dv>=0;document.querySelector('.stage').classList.toggle('wide',day);$('day').hidden=$('back').hidden=!day;
+ const day=dv>=0;document.querySelector('.stage').classList.toggle('wide',day||mview);$('day').hidden=$('back').hidden=!day;
  $('week').hidden=mview||day;$('month').hidden=$('body').hidden=!mview;$('mbtn').textContent=name();
  $('prev').setAttribute('aria-label',day?'Előző nap':mview?'Előző hónap':'Előző hét');$('next').setAttribute('aria-label',day?'Következő nap':mview?'Következő hónap':'Következő hét');
  if(day)drawDay();
- if(mview)drawMonth();
+ if(!day)document.querySelector('main').classList.remove('tight');if(mview)drawMonth();
  const m=mon(off),w=get(off),n=new Date(),today=key(n);
  const e=new Date(m.getFullYear(),m.getMonth(),m.getDate()+6);
  if(!mview&&!day){$('range').textContent=fmt(m)+' – '+fmt(e);sum(total([w.log],w.goal))}
@@ -360,20 +370,24 @@ function draw(){
 
 // Napi nézet: az aznapi edzések gyakorlatai, pipával és súllyal
 const abs=(v,x)=>AB.map(l=>`<button data-ab="${l}"${x?` data-x="${x}"`:''} aria-pressed="${v===l}" aria-label="${l} edzés">${l}</button>`).join('');
+// Görgetés helyett tömörít: addig lép feljebb, amíg minden kifér
+function fit(e,n){const m=document.querySelector('main');for(let i=0;i<=n;i++){e.dataset.fit=i;if(e.id==='day')m.classList.toggle('tight',i>1);if(e.scrollHeight<=e.clientHeight+1)break}}
+addEventListener('resize',()=>{if(dv>=0)fit($('day'),4);if(!$('exd').hidden)xfit()});
 function dayBar(){const w=get(off),a=w.days[dv].flatMap(k=>list(w,dv+k)),n=a.filter(e=>e.ok).length;prog=a.length?n/a.length:null;
  sum(a.length?`<span>Gyakorlat <b>${n}/${a.length}</b></span>`:'&nbsp;');$('bar').setAttribute('aria-label','Kész gyakorlatok');
- for(const e of $('day').querySelectorAll('.full'))e.hidden=!!e.parentNode.querySelector('.tick[aria-pressed=false]')}
+ for(const e of $('day').querySelectorAll('.full')){e.hidden=!!e.closest('.sess').querySelector('.tick[aria-pressed=false]');e.previousElementSibling.hidden=!e.hidden}
+ fit($('day'),4)}
 function drawDay(){
  const m=mon(off),w=get(off),id=key(m),dt=new Date(m.getFullYear(),m.getMonth(),m.getDate()+dv),a=w.days[dv];
  $('range').textContent=(key(dt)===key(new Date())?'Ma, ':'')+dt.toLocaleDateString('hu-HU',{month:'long',day:'numeric'});
  $('day').innerHTML=a.map(k=>{
   const x=dv+k,l=w.log[x],p=w.plan[x],f=l&&F[l.feel],es=lift(k)?list(w,x):[];
   const st=l?['Megvolt',what(l),f&&f[0].toLowerCase()].filter(Boolean).join(', '):p?'Terv: '+what(p):k==='pihenes'?'':'Betervezve';
-  return `<section class="sess"><div class="top"><button class="ttl" data-open="${k}">${ico(k,32)}<span><b>${label(w,x)}</b>${st?`<small>${st}</small>`:''}</span></button>${lift(k)?`<div class="ab">${abs(w.ab[x],x)}</div>`:''}</div>`+
+  return `<section class="sess"><div class="top"><button class="ttl" data-open="${k}">${ico(k,32)}<span><b>${label(w,x)}</b>${st?`<small class="st">${st}</small>`:''}${es.length&&!l?'<small class="full" hidden>Kész! Nyomd meg a Megvoltot.</small>':''}</span></button>${lift(k)?`<div class="ab">${abs(w.ab[x],x)}</div>`:''}</div>`+
   es.map((e,i)=>{const q=lastKg(e.n,id,dv);return `<div class="ex"><button class="tick" data-x="${x}" data-i="${i}" aria-pressed="${e.ok}"><i><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="3.500"><path d="M5 12.500l5 5 9-11"/></svg></i><span>${esc(e.n)}${e.r?`<small>${esc(e.r)}</small>`:''}</span></button><label><input data-x="${x}" data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="${esc(e.n)}, súly" value="${e.kg?hu(e.kg):''}" placeholder="${q?hu(q):'–'}">kg</label></div>`}).join('')+
   (lift(k)&&!es.length?`<p class="hint">${w.ab[x]?`${w.ab[x]==='A'?'Az A':'A B'} edzéshez még nincs gyakorlat. Elég egyszer beírni.`:'Válaszd ki, hogy A vagy B edzés.'}</p>`:'')+
-  (es.length&&!l?'<p class="hint full" hidden>Minden gyakorlat kész. Nyomd meg a Megvoltot, hogy beleszámítson.</p>':'')+(k==='pihenes'?'':`<div class="acts">${w.ab[x]?`<button data-edit="${k}">Gyakorlatok</button>`:''}<button class="${l?'':'fin'}" data-open="${k}">${l?'Részletek':'Megvolt'}</button></div>`)+`</section>`}).join('')+
-  (a.length?'':'<p class="empty">Erre a napra még nincs edzés.</p>')+(a.includes('pihenes')?'':`<button class="more" data-add data-d="${dv}">Edzés hozzáadása</button>`);
+  (k==='pihenes'?'':`<div class="acts">${w.ab[x]?`<button data-edit="${k}">Gyakorlatok</button>`:''}<button class="${l?'':'fin'}" data-open="${k}">${l?'Részletek':'Megvolt'}</button></div>`)+`</section>`}).join('')+
+  (a.length?'':'<p class="empty">Erre a napra még nincs edzés.<br>A heti nézetben tudsz betenni.</p>');
  dayBar();
 }
 // Pipa és súly: mentés újrarajzolás nélkül, hogy a billentyűzet ne csukódjon be
@@ -382,7 +396,7 @@ $('day').onclick=e=>{
  const b=e.target.closest('button');if(!b||!ready)return;const q=b.dataset;
  if(b.classList.contains('tick')){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);put(q.x,+q.i,{ok:on})}
  else if(q.ab){const id=key(mon(off)),w=clean(weeks[id]);if(w.ab[q.x]===q.ab)return;setAB(w,q.x,q.ab);save(id,w,q.ab+' edzésre váltva')}
- else if(q.edit)xopen(q.edit);else if(q.open)detail(dv,q.open);else if('add' in q)open(b)};
+ else if(q.edit)xopen(q.edit);else if(q.open)detail(dv,q.open)};
 $('day').oninput=e=>{const i=e.target,t=i.value.replace(/\s/g,'').replace(',','.'),n=t?+t:0,ok=/^(\d+\.?\d*)?$/.test(t)&&n<=999;i.parentNode.classList.toggle('bad',!ok);if(ok)put(i.dataset.x,+i.dataset.i,{kg:n})};
 function setAB(w,x,v){if(w.ab[x]!==v){w.ab[x]=v;delete w.ex[x]}}
 function toDay(d){close();$('toast').hidden=true;run++;dv=d;draw();$('day').scrollTop=0;if(!calm.matches&&$('day').animate)$('day').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})}
@@ -396,22 +410,23 @@ const read=t=>exs(t.split('\n').map(s=>{
 // Gyakorlatok szerkesztése: soronként név és mennyiség; data-o a sor eredeti helye, hogy a pipa és a súly megmaradjon
 const rows=()=>[...$('exrows').children].map(r=>({n:r.children[0].value.replace(/\s+/g,' ').trim(),r:r.children[1].value.trim(),o:r.dataset.o,el:r}));
 const xmark=()=>JSON.stringify(rows().map(({n,r})=>[n,r]).filter(x=>x[0]||x[1]));
+const xfit=()=>{const g=()=>{for(const r of $('exrows').children)grow(r.children[0])};for(let i=0;i<3;i++){$('exd').dataset.fit=i;g();if($('exd').scrollHeight<=$('exd').clientHeight+1)break}};
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
 function xrow(e={n:'',r:''},o='',after=null){
  const d=document.createElement('div');d.className='er';d.dataset.o=o;
  d.innerHTML='<textarea rows="1" maxlength="80" placeholder="Gyakorlat neve" aria-label="Gyakorlat neve" enterkeyhint="next" spellcheck="false"></textarea><input maxlength="20" placeholder="3x8-10" aria-label="Sorozat és ismétlés" autocomplete="off" enterkeyhint="next"><button aria-label="Gyakorlat törlése"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
  d.children[0].value=e.n;d.children[1].value=e.r;after?after.after(d):$('exrows').append(d);grow(d.children[0]);return d}
-function xadd(){const d=xrow();d.children[0].focus();d.scrollIntoView({block:'nearest'})}
+function xadd(){const d=xrow();xfit();d.children[0].focus({preventScroll:true});d.scrollIntoView({block:'nearest'})}
 function xopen(k){
  close();const id=key(mon(off)),w=clean(weeks[id]),x=dv+k,a=list(w,x);target={d:dv,k,id};
  $('extitle').textContent=label(w,x);$('exall').textContent=`Minden ${w.ab[x]} edzésre`;$('exerr').textContent='';$('exrows').innerHTML='';
- $('veil').hidden=$('exd').hidden=false;a.forEach((e,i)=>xrow(e,i));if(!a.length)xrow();orig=xmark();$('exd').scrollTop=0;$('exd').focus({preventScroll:true})}
+ $('veil').hidden=$('exd').hidden=false;a.forEach((e,i)=>xrow(e,i));if(!a.length)xrow();xfit();orig=xmark();$('exd').scrollTop=0;$('exd').focus({preventScroll:true})}
 $('exadd').onclick=xadd;
-$('exrows').onclick=e=>{const b=e.target.closest('button');if(b){b.parentNode.remove();if(!$('exrows').children.length)xrow()}};
-$('exrows').oninput=e=>{const t=e.target;t.classList.remove('bad');$('exerr').textContent='';if(t.tagName==='TEXTAREA')grow(t)};
+$('exrows').onclick=e=>{const b=e.target.closest('button');if(b){b.parentNode.remove();if(!$('exrows').children.length)xrow();xfit()}};
+$('exrows').oninput=e=>{const t=e.target;t.classList.remove('bad');$('exerr').textContent='';if(t.tagName==='TEXTAREA')xfit()};
 $('exrows').onkeydown=e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();const r=e.target.parentNode;if(e.target.tagName==='TEXTAREA')r.children[1].focus();else r.nextElementSibling?r.nextElementSibling.children[0].focus():xadd()};
 // Több bemásolt sorból több gyakorlat lesz
-$('exrows').onpaste=e=>{const t=e.clipboardData.getData('text');if(e.target.tagName!=='TEXTAREA'||!/\n./.test(t.trim()))return;e.preventDefault();let r=e.target.parentNode;const first=r,blank=!e.target.value.trim()&&!r.children[1].value.trim();for(const x of read(t))r=xrow(x,'',r);if(blank)first.remove()};
+$('exrows').onpaste=e=>{const t=e.clipboardData.getData('text');if(e.target.tagName!=='TEXTAREA'||!/\n./.test(t.trim()))return;e.preventDefault();let r=e.target.parentNode;const first=r,blank=!e.target.value.trim()&&!r.children[1].value.trim();for(const x of read(t))r=xrow(x,'',r);if(blank)first.remove();xfit()};
 const qty=t=>{const m=t.match(/^(\d+)\s*[x×*]\s*(\d+)(?:\s*[-–]\s*(\d+))?$/i);return m?m[1]+'×'+m[2]+(m[3]?'–'+m[3]:''):t};
 function xsave(all){
  const {d,k,id}=target,x=d+k,w=clean(weeks[id]),old=w.ex[x]||[],a=rows().filter(e=>e.n||e.r),no=a.find(e=>!e.n);
