@@ -32,6 +32,7 @@ main{position:relative;max-width:760px;height:100%;margin:auto;padding:calc(clam
 header{text-align:center}
 h1{margin:0;font-size:clamp(28px,min(9.3vw,6.4vh),60px);line-height:1.02;font-weight:800;letter-spacing:-.045em;text-transform:uppercase}
 #sum{margin:6px 0 0;height:24px;display:flex;justify-content:center;gap:clamp(10px,3.6vw,24px);white-space:nowrap;font-size:clamp(14px,4vw,20px);line-height:24px}
+#sum.two{flex-wrap:wrap;height:auto;line-height:20px;gap:0 12px}
 #sum b{font-weight:800}
 #sum .hit{color:#187a35}
 #mbtn{display:inline-block;font:inherit;letter-spacing:inherit;text-transform:inherit;white-space:nowrap;padding:4px 8px;margin:-4px 0;min-height:44px}
@@ -169,8 +170,9 @@ button.day{text-align:left;height:100%;width:100%}
 .fld{display:flex;align-items:center;height:56px;border:2px solid var(--ink);border-radius:28px;padding:0 18px;gap:6px}
 .fld:focus-within{box-shadow:0 0 0 3px var(--line)}
 .fld input{width:100%;border:0;outline:0;background:none;color:inherit;font:800 24px/1 "Inter Tight",Inter,sans-serif}
+#plus{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}#plus button{height:44px;border:2px solid var(--line);border-radius:22px;font-weight:700}#plus button:active{background:var(--ink);color:var(--bg)}
 #avg{margin:12px 0 0;min-height:22px;font-size:16px}#avg b{font-weight:800}
-.goal{display:grid;grid-template-columns:34px minmax(0,1fr) 150px;gap:10px;align-items:center;margin-bottom:10px}.dlg .goal label{margin:0;font-size:17px}
+.goal{display:grid;grid-template-columns:34px minmax(0,1fr) 138px;gap:10px;align-items:center;margin-bottom:10px}.dlg .goal label{margin:0;font-size:17px}
 .two2{grid-template-columns:minmax(0,1fr) 170px}
 fieldset{border:0;margin:16px 0 0;padding:0}
 #feel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -189,7 +191,8 @@ fieldset{border:0;margin:16px 0 0;padding:0}
 <div id="pick" role="dialog" aria-labelledby="ptitle" hidden><h2 id="ptitle"></h2><div id="opts"></div></div>
 <div id="log" class="dlg" role="dialog" aria-labelledby="ltitle" tabindex="-1" hidden><h2 id="ltitle"></h2>
 <div id="lbody"><p id="lplan"></p><div id="abbox"><span>Melyik edzés?</span><div class="ab" id="lab"></div></div>
-<div class="two"><div><label for="dur">Időtartam</label><div class="fld"><input id="dur" inputmode="numeric" autocomplete="off" placeholder="0">perc</div></div><div id="kmbox"><label for="km">Távolság</label><div class="fld"><input id="km" inputmode="decimal" autocomplete="off" placeholder="0">km</div></div></div>
+<div id="dbbox"><label for="db">Darab</label><div class="fld"><input id="db" inputmode="numeric" autocomplete="off" placeholder="0">db</div><div id="plus"><button data-n="5">+5</button><button data-n="10">+10</button><button data-n="20">+20</button></div></div>
+<div class="two" id="durbox"><div><label for="dur">Időtartam</label><div class="fld"><input id="dur" inputmode="numeric" autocomplete="off" placeholder="0">perc</div></div><div id="kmbox"><label for="km">Távolság</label><div class="fld"><input id="km" inputmode="decimal" autocomplete="off" placeholder="0">km</div></div></div>
 <p id="avg" aria-live="polite"></p>
 <fieldset><legend>Milyen volt?</legend><div id="feel"></div></fieldset><p class="err" id="lerr" role="alert"></p>
 <div class="pair"><button class="main line" id="lplanb">Betervezem</button><button class="main" id="lsave">Megvolt</button></div></div><button class="del" id="ldel">Törlés</button></div>
@@ -201,10 +204,11 @@ Lehúzás 3x8-10
 [Terv]
 2027-03-01 Felsőtest A, 50 perc
 2027-03-02 Bicikli, 45 perc, 15 km
+2027-03-03 Fekvőtámasz, 50 db
 [Célok]
 2027-03-01 súlyzós 3, bicikli 30 km
-2027-03 súlyzós 12
-Ez csak minta, a saját tervemmel töltsd ki. Típusok: Felsőtest és Alsótest (A vagy B, mindegyikhez külön gyakorlatlista), Futás, Bicikli, Nyújtás, Pihenés. Egy napon egy típus csak egyszer lehet. A céloknál a teljes dátum a hét hétfője, az év és hónap a havi cél. Súlyt ne írj bele.</div></div>
+2027-03 súlyzós 12, fekvőtámasz 500
+Ez csak minta, a saját tervemmel töltsd ki. Típusok: Felsőtest és Alsótest (A vagy B, mindegyikhez külön gyakorlatlista), Futás, Bicikli, Fekvőtámasz, Nyújtás, Pihenés. Egy napon egy típus csak egyszer lehet. A céloknál a teljes dátum a hét hétfője, az év és hónap a havi cél. Súlyt ne írj bele.</div></div>
 <div id="rsd" class="dlg" role="alertdialog" aria-labelledby="rstitle" tabindex="-1" hidden><h2 id="rstitle">Biztosan törölsz mindent?</h2><p>Törlődik az összes edzés, súly, gyakorlatlista, cél és testadat. Előtte érdemes biztonsági mentést készíteni.</p><div class="pair"><button class="main line" id="rsno">Mégse</button><button class="main" id="rsyes">Igen, törlöm</button></div></div>
 <div id="mkd" class="dlg" role="dialog" aria-labelledby="mktitle" tabindex="-1" hidden><h2 id="mktitle">Biztonsági mentés</h2><p>Másold ki, és tedd el egy jegyzetbe. Visszatöltéshez illeszd be ide a korábban elmentett szöveget.</p><textarea id="mktext" aria-label="Mentés szövege" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="err" id="mkerr" role="status"></p><button class="main" id="mkcopy">Másolás</button><div class="sub"><button id="mkload">Visszatöltés</button><button id="mkclose">Bezárás</button></div></div>
 <div id="goal" class="dlg" role="dialog" aria-labelledby="gtitle" tabindex="-1" hidden><h2 id="gtitle">Heti cél</h2><div id="grows"></div><p class="err" id="gerr" role="alert"></p><button class="main" id="gsave">Mentés</button><div class="sub"><button id="gnow">Ugrás a mostani hétre</button><button id="gdel">Cél törlése</button></div></div>
@@ -218,6 +222,7 @@ const T={
  felso:['Felsőtest','<circle class="h" cx="16" cy="8.500" r="3.200"/><path d="M3 3.500h26M7 3.500V11l9 4 9-4V3.500M16 15v7l-5 7M16 22l5 7"/>'],
  futas:['Futás','<circle class="h" cx="21" cy="5" r="3.200"/><path d="M18 11l-4 8 7 4-2 6M14 19l-4 6H4M9 16l3-5h6l3 5h5"/>'],
  bici:['Bicikli','<circle class="h" cx="20" cy="4.500" r="3.200"/><circle cx="7" cy="24" r="5"/><circle cx="25" cy="24" r="5"/><path d="M17 9.500 9.500 15l7 4-1.500 6M17 9.500l3 5h5"/>'],
+ fekvo:['Fekvőtámasz','<circle class="h" cx="26" cy="10" r="3.200"/><path d="M22 14 4 23M21 14.500V24M3 27.500h26"/>'],
  nyujtas:['Nyújtás','<circle class="h" cx="15" cy="8" r="3.200"/><path d="M28 27H5l6-13 13 6"/>'],
  pihenes:['Pihenés','<circle class="h" cx="16" cy="5.500" r="3.200"/><path d="M16 11v9M16 12 6 20M16 12l10 8M16 20 5 27h22z"/>']};
 // Értékelés: 1 rossz, 3 közepes, 5 jó (a korábbi 2 és 4 is ezekre kerül)
@@ -234,7 +239,7 @@ function sync(){const n=new Date();if(key(n)===key(base))return;
 for(const t of['click','input','keydown'])addEventListener(t,sync,true);
 const fmt=d=>d.toLocaleDateString('hu-HU',{month:'short',day:'numeric'});
 const LS='heti-edzesterv';
-let weeks={},off=0,mview=false,moff=0,ready=false,target=null,feel=0,orig='',dv=-1,vr='',last=null,fresh='',tt;
+let weeks={},off=0,mview=false,moff=0,ready=false,target=null,feel=0,orig='',dv=-1,vr='',added=false,last=null,fresh='',tt;
 try{const c=JSON.parse(localStorage.getItem(LS))||{};delete c._q;weeks=c}catch{}
 // Edzésminták: típusonként egy A és egy B gyakorlatlista, az 'edzesek' bejegyzésben
 const AB=['A','B'],lift=k=>k==='also'||k==='felso';
@@ -247,11 +252,11 @@ const num=v=>typeof v==='number'&&isFinite(v)&&v>0?v:0;
 // A korábbi „láb” edzések alsótestként élnek tovább
 const clean=w=>{
  const days=D.map((_,i)=>{const a=w&&w['d'+i];return Array.isArray(a)?[...new Set(a.map(k=>k==='lab'?'also':k))].filter(k=>Object.hasOwn(T,k)):[]}),log={},plan={},ab={},ex={};
- days.forEach((a,i)=>a.forEach(k=>{const l=w.log&&(w.log[i+k]||(k==='also'&&w.log[i+'lab']));if(l)log[i+k]={min:num(l.min),km:num(l.km),feel:mood(l.feel)};
-  const p=w.plan&&w.plan[i+k];if(p&&(num(p.min)||num(p.km)))plan[i+k]={min:num(p.min),km:num(p.km)};
+ days.forEach((a,i)=>a.forEach(k=>{const l=w.log&&(w.log[i+k]||(k==='also'&&w.log[i+'lab']));if(l)log[i+k]={min:num(l.min),km:num(l.km),feel:mood(l.feel),...(k==='fekvo'?{db:num(l.db)}:{})};
+  const p=w.plan&&w.plan[i+k];if(p&&(num(p.min)||num(p.km)||num(p.db)))plan[i+k]={min:num(p.min),km:num(p.km),...(k==='fekvo'?{db:num(p.db)}:{})};
   if(lift(k)){const v=w.ab&&w.ab[i+k],e=exs(w.ex&&w.ex[i+k]);if(AB.includes(v)){ab[i+k]=v;if(e.length)ex[i+k]=e}}}));
  const g=w&&w.goal||{},b=w&&w.body||{};
- return {days,log,plan,ab,ex,goal:{s:num(g.s),b:num(g.b),f:num(g.f)},body:{kg:num(b.kg),fat:num(b.fat)}}};
+ return {days,log,plan,ab,ex,goal:{s:num(g.s),b:num(g.b),f:num(g.f),p:num(g.p)},body:{kg:num(b.kg),fat:num(b.fat)}}};
 const pack=(id,w)=>({...Object.fromEntries(w.days.map((a,i)=>['d'+i,a])),log:w.log,plan:w.plan,ab:w.ab,ex:w.ex,goal:w.goal,...(id.startsWith('honap-')?{body:w.body}:{})});
 // Egy nap gyakorlatai: a naphoz mentett lista, különben a minta
 const list=(w,x)=>w.ex[x]||(w.ab[x]?tpl()[x.slice(1)][w.ab[x]].map(e=>({...e,kg:0,ok:false})):[]);
@@ -271,11 +276,11 @@ const hu=n=>(Math.round(n*100)/100).toLocaleString('hu-HU');
 const cardio=k=>k==='futas'||k==='bici';
 
 // Csak az elvégzett edzések számítanak; típus akkor látszik, ha volt, vagy ha van rá cél
-const G=[['s','Súlyzós','felso',''],['b','Bicikli','bici',' km'],['f','Futás','futas',' km']];
+const G=[['s','Súlyzós','felso',''],['b','Bicikli','bici',' km'],['f','Futás','futas',' km'],['p','Fekvő','fekvo','']];
 let prog=null;
 function total(logs,goal={}){
- const n={s:0,b:0,f:0},v={s:0,b:0,f:0};
- for(const log of logs)for(const x in log){const k=x.slice(1),t={bici:'b',futas:'f',nyujtas:''}[k]??'s';if(t){n[t]++;v[t]+=t==='s'?1:log[x].km}}
+ const n={s:0,b:0,f:0,p:0},v={s:0,b:0,f:0,p:0};
+ for(const log of logs)for(const x in log){const k=x.slice(1),t={bici:'b',futas:'f',fekvo:'p',nyujtas:''}[k]??'s';if(t){n[t]++;v[t]+=t==='s'?1:t==='p'?log[x].db:log[x].km}}
  for(const t in v)v[t]=Math.round(v[t]*10)/10;
  const p=G.filter(([t])=>goal[t]).map(([t])=>Math.min(1,v[t]/goal[t]));prog=p.length?p.reduce((a,b)=>a+b)/p.length:null;
  const km=x=>hu(Math.round(x*10)/10);
@@ -286,7 +291,7 @@ function total(logs,goal={}){
 function sum(html){
  const b=$('bar'),i=b.firstElementChild,p=prog===null?0:prog>=1-1e-9?100:Math.min(99,Math.round(prog*100));b.hidden=mview||prog===null;b.setAttribute('aria-valuenow',p);b.setAttribute('aria-label',mview?'Havi cél állása':'Heti cél állása');
  b.offsetWidth;i.style.width=p+'%';i.style.opacity=prog?1:0;
- const e=$('sum');e.innerHTML=html;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>11&&e.scrollWidth>e.clientWidth)e.style.fontSize=(f-=.5)+'px'}
+ const e=$('sum');e.innerHTML=html;e.style.fontSize='';e.classList.remove('two');let f=parseFloat(getComputedStyle(e).fontSize);while(f>11&&e.scrollWidth>e.clientWidth)e.style.fontSize=(f-=.5)+'px';if(e.scrollWidth>e.clientWidth){e.style.fontSize='13px';e.classList.add('two')}}
 
 // Havi nézet
 const month=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth()+moff,1)};
@@ -362,7 +367,7 @@ function draw(){
  if(!mview&&!day){$('range').textContent=fmt(m)+' – '+fmt(e);sum(total([w.log],w.goal))}
  $('week').innerHTML=D.map((d,i)=>{
   const dt=new Date(m.getFullYear(),m.getMonth(),m.getDate()+i),now=key(dt)===today,a=w.days[i],rest=a.includes('pihenes');
-  return `<li><button class="day${now?' now':''}" data-day="${i}" aria-label="${d}, ${fmt(dt)}, napi nézet"><b>${d}</b><span>${now?'Ma, ':''}${fmt(dt)}<svg width="11" height="11" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button><div class="pills${a.length>1?' multi':''}">${a.map(k=>{const l=w.log[i+k],p=w.plan[i+k],f=l&&F[l.feel];return `<button style="--w:${share(w,i,k)}" class="pill${w.log[i+k]?' done':''}${fresh===i+k?' new':''}" data-d="${i}" data-k="${k}" aria-label="${d}: ${label(w,i+k)}${l?', megvolt':p?', terv: '+what(p):''}${f?', '+f[0].toLowerCase():''}, részletek">${ico(k)}${a.length>1?'':!l&&p?`<span class="tgt">${w.ab[i+k]?`<b>${w.ab[i+k]}</b> · `:''}${p.km?hu(p.km)+' km':hu(p.min)+' perc'}</span>`:label(w,i+k)}${f?`<i class="dot" style="background:${f[1]}"></i>`:''}</button>`}).join('')}</div>${rest?'':`<button class="add" data-d="${i}" aria-label="${d}: edzés hozzáadása"><i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></i></button>`}</li>`}).join('');
+  return `<li><button class="day${now?' now':''}" data-day="${i}" aria-label="${d}, ${fmt(dt)}, napi nézet"><b>${d}</b><span>${now?'Ma, ':''}${fmt(dt)}<svg width="11" height="11" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button><div class="pills${a.length>1?' multi':''}">${a.map(k=>{const l=w.log[i+k],p=w.plan[i+k],f=l&&F[l.feel];return `<button style="--w:${share(w,i,k)}" class="pill${w.log[i+k]?' done':''}${fresh===i+k?' new':''}" data-d="${i}" data-k="${k}" aria-label="${d}: ${label(w,i+k)}${l?', megvolt':p?', terv: '+what(p):''}${f?', '+f[0].toLowerCase():''}, részletek">${ico(k)}${a.length>1?'':!l&&p?`<span class="tgt">${w.ab[i+k]?`<b>${w.ab[i+k]}</b> · `:''}${p.db?hu(p.db)+' db':p.km?hu(p.km)+' km':hu(p.min)+' perc'}</span>`:l&&l.db?`<span class="tgt">${hu(l.db)} db</span>`:k==='fekvo'?'Fekvő':label(w,i+k)}${f?`<i class="dot" style="background:${f[1]}"></i>`:''}</button>`}).join('')}</div>${rest?'':`<button class="add" data-d="${i}" aria-label="${d}: edzés hozzáadása"><i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></i></button>`}</li>`}).join('');
  $('week').className=ready?'':'wait';
  $('tools').hidden=!mview;$('copy').hidden=mview||day||!ready||w.days.flat().length>0||!get(off-1).days.flat().length;
  fresh='';
@@ -450,29 +455,32 @@ function save(id,w,msg){
 $('undo').onclick=()=>{if(!last)return;if(last.all){weeks=JSON.parse(last.all);last=null;$('toast').hidden=true;push();draw()}else save(last.id,last.w)};
 
 function close(){for(const i of['pick','log','exd','ldd','rsd','goal','bodyd','mkd','veil'])$(i).hidden=true;document.querySelector('.add.on')?.classList.remove('on');target=null}
-const mark=()=>[$('dur').value,$('km').value,feel,vr].join('|');
+const mark=()=>[$('dur').value,$('km').value,$('db').value,feel,vr].join('|');
 function faces(){$('feel').innerHTML=[1,3,5].map(i=>`<button data-f="${i}" aria-pressed="${feel===i}"><svg width="30" height="30" viewBox="0 0 24 24" stroke-width="1.900"><circle cx="12" cy="12" r="9.500"/><path d="M8.800 9.500v.2M15.200 9.500v.2${F[i][2]}"/></svg>${F[i][0]}</button>`).join('')}
 // Edzés részletei
-const what=p=>[p.min&&hu(p.min)+' perc',p.km&&hu(p.km)+' km'].filter(Boolean).join(', ');
+const what=p=>[p.db&&hu(p.db)+' db',p.min&&hu(p.min)+' perc',p.km&&hu(p.km)+' km'].filter(Boolean).join(', ');
 function detail(d,k,v){
  const id=key(mon(off)),w=clean(weeks[id]),l=w.log[d+k],p=w.plan[d+k],x=l||p,rest=k==='pihenes';
  close();target={d,k,id};
  $('ltitle').innerHTML=ico(k,34)+`<span>${T[k][0]}</span>`;$('lbody').hidden=rest;
  $('lplan').textContent=l&&p?'Terv: '+what(p):'';
- $('dur').value=x&&x.min?hu(x.min):'';$('km').value=x&&x.km?hu(x.km):'';feel=l?l.feel:0;vr=w.ab[d+k]||'';orig=mark();$('abbox').hidden=!lift(k);$('lab').innerHTML=abs(vr);
+ $('dur').value=x&&x.min?hu(x.min):'';$('km').value=x&&x.km?hu(x.km):'';$('db').value=x&&x.db?String(x.db):'';added=false;const pu=k==='fekvo';$('dbbox').hidden=!pu;$('durbox').hidden=pu;$('plus').hidden=!l&&!!p;feel=l?l.feel:0;vr=w.ab[d+k]||'';orig=mark();$('abbox').hidden=!lift(k);$('lab').innerHTML=abs(vr);
  if(v){$('dur').value=v.dur;$('km').value=v.km;feel=v.feel}
  faces();avg();$('avg').hidden=!cardio(k);$('kmbox').hidden=!cardio(k);$('lerr').textContent='';
  $('veil').hidden=$('log').hidden=false;$('log').focus({preventScroll:true});
 }
+// Gyors számláló: a már beírt darabhoz ad
+$('plus').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=parse('db',10000);$('db').value=Math.min(10000,(n||0)+ +b.dataset.n);added=true;$('lerr').textContent=''};
 $('lab').onclick=e=>{const b=e.target.closest('button');if(b){vr=b.dataset.ab;$('lab').innerHTML=abs(vr)}};
 const parse=(i,max)=>{const t=$(i).value.replace(/\s/g,'').replace(',','.');if(!t)return 0;const n=/^\d*\.?\d+$|^\d+\.$/.test(t)?+t:NaN;return n<=max?n:NaN};
 // done: megvolt, különben terv; tervnél elég csak az idő vagy csak a távolság
 function commit(done){
- const {d,k,id}=target,min=parse('dur',1440),km=cardio(k)?parse('km',1000):0;
+ const {d,k,id}=target,min=parse('dur',1440),km=cardio(k)?parse('km',1000):0,db=k==='fekvo'?parse('db',10000):0;
+ if(isNaN(db)||db%1||done&&k==='fekvo'&&!db){$('lerr').textContent='Írd be egész számmal, hány fekvőtámasz volt (legfeljebb 10 000).';return}
  if(isNaN(min)||isNaN(km)){$('lerr').textContent=isNaN(min)?'Az időtartam percben, számmal add meg (legfeljebb 1440).':'A távolságot számmal add meg, például 8,5.';return}
  const w=clean(weeks[id]),was=!done&&w.log[d+k];if(!w.days[d].includes(k))w.days[d].push(k);const lost=vr&&w.ab[d+k]!==vr&&(w.ex[d+k]||[]).some(e=>e.ok||e.kg);if(vr)setAB(w,d+k,vr);
  if(done&&vr){const a=list(w,d+k);if(a.length)w.ex[d+k]=a}
- if(done)w.log[d+k]={min,km,feel};else{delete w.log[d+k];if(!(was&&w.plan[d+k]&&mark()===orig))w.plan[d+k]={min,km}}
+ if(done)w.log[d+k]={min,km,feel,...(db?{db}:{})};else{delete w.log[d+k];if(!(was&&w.plan[d+k]&&mark()===orig))w.plan[d+k]={min,km,...(db?{db}:{})}}
  close();save(id,w,lost?vr+' edzésre váltva':was?T[k][0]+' visszatéve tervnek':'');
 }
 // Átlag: tempó és sebesség
@@ -487,25 +495,25 @@ $('lsave').onclick=()=>commit(true);$('lplanb').onclick=()=>commit(false);
 
 // Heti és havi cél
 const gmark=()=>G.map(([t])=>$('g'+t).value).join('|');
-$('grows').innerHTML=G.map(([t,n,i,u])=>`<div class="goal">${ico(i,32)}<label for="g${t}">${t==='s'?n:t==='b'?'Biciklizés':n}</label><div class="fld"><input id="g${t}" inputmode="${u?'decimal':'numeric'}" autocomplete="off" placeholder="–">${u?'km':'edzés'}</div></div>`).join('');
+$('grows').innerHTML=G.map(([t,n,i,u])=>`<div class="goal">${ico(i,32)}<label for="g${t}">${t==='s'?n:t==='b'?'Biciklizés':t==='p'?'Fekvőtámasz':n}</label><div class="fld"><input id="g${t}" inputmode="${u?'decimal':'numeric'}" autocomplete="off" placeholder="–">${u?'km':t==='p'?'db':'edzés'}</div></div>`).join('');
 function gopen(v){
  close();const id=gid(),own=clean(weeks[id]).goal,has=G.some(([t])=>own[t]);let g=own;
- if(!has){const p=Object.keys(weeks).filter(x=>x<id&&x.startsWith('honap-')===mview).sort().reverse().map(x=>clean(weeks[x]).goal).find(x=>x.s||x.b||x.f);if(p)g=p}
+ if(!has){const p=Object.keys(weeks).filter(x=>x<id&&x.startsWith('honap-')===mview).sort().reverse().map(x=>clean(weeks[x]).goal).find(x=>x.s||x.b||x.f||x.p);if(p)g=p}
  G.forEach(([t],i)=>$('g'+t).value=g[t]?hu(g[t]):'');orig=gmark();if(v)G.forEach(([t],i)=>$('g'+t).value=v[i]);
  $('gerr').textContent='';$('gdel').hidden=!has;$('gnow').hidden=!(mview?moff:off);
  $('gtitle').textContent=mview?'Havi cél':'Heti cél';$('gnow').textContent=mview?'Ugrás a mostani hónapra':'Ugrás a mostani hétre';
  $('veil').hidden=$('goal').hidden=false;$('goal').focus({preventScroll:true});
 }
 function gsave(){
- const g={s:parse('gs',200),b:parse('gb',10000),f:parse('gf',5000)};
- if(isNaN(g.s)||g.s%1||isNaN(g.b)||isNaN(g.f)){$('gerr').textContent='A célokat számmal add meg, a súlyzós edzést egész számmal. Amire nincs célod, hagyd üresen.';return}
+ const g={s:parse('gs',200),b:parse('gb',10000),f:parse('gf',5000),p:parse('gp',100000)};
+ if(isNaN(g.s)||g.s%1||isNaN(g.b)||isNaN(g.f)||isNaN(g.p)||g.p%1){$('gerr').textContent='A célokat számmal add meg, a súlyzós edzést és a fekvőtámaszt egész számmal. Amire nincs célod, hagyd üresen.';return}
  close();const id=gid();save(id,{...clean(weeks[id]),goal:g},'');
 }
 $('brows').innerHTML=B.map(([t,n,u])=>`<div class="goal two2"><label for="b${t}">${n}</label><div class="fld"><input id="b${t}" inputmode="decimal" autocomplete="off">${u}</div></div>`).join('');
 $('body').onclick=()=>{if(ready)bopen()};$('bsave').onclick=bsave;
 $('bodyd').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')bsave()};
 $('gsave').onclick=gsave;$('gnow').onclick=()=>{if(mview){close();moff=0;draw()}else go(0)};
-$('gdel').onclick=()=>{close();const id=gid();save(id,{...clean(weeks[id]),goal:{s:0,b:0,f:0}},(mview?'Havi':'Heti')+' cél törölve')};
+$('gdel').onclick=()=>{close();const id=gid();save(id,{...clean(weeks[id]),goal:{s:0,b:0,f:0,p:0}},(mview?'Havi':'Heti')+' cél törölve')};
 $('goal').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')gsave()};
 $('feel').onclick=e=>{const b=e.target.closest('button');if(b){feel=feel===+b.dataset.f?0:+b.dataset.f;faces()}};
 $('log').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()};
@@ -527,7 +535,7 @@ function open(b){
 }
 $('week').onclick=e=>{const b=e.target.closest('button');if(!b||!ready)return;if(b.dataset.day)return toDay(+b.dataset.day);b.dataset.k?detail(+b.dataset.d,b.dataset.k):open(b)};
 // Mellékattintás: a beírt adat nem vész el
-const leave=()=>{if(!$('ldd').hidden&&$('ldtext').value.trim())return;if(!$('exd').hidden){if(xmark()===orig)close();else {$('exerr').textContent='Mentsd el, vagy nyomj a Mégse gombra.';$('exerr').scrollIntoView({block:'center'})}}else if(['lerr','berr','gerr'].some(i=>$(i).textContent&&!$(i).closest('[hidden]')))close();else if(!$('log').hidden&&mark()!==orig)commit(feel>0||!!clean(weeks[target.id]).log[target.d+target.k]);else if(!$('bodyd').hidden&&bmark()!==orig)bsave();else if(!$('goal').hidden&&gmark()!==orig)gsave();else close()};
+const leave=()=>{if(!$('ldd').hidden&&$('ldtext').value.trim())return;if(!$('exd').hidden){if(xmark()===orig)close();else {$('exerr').textContent='Mentsd el, vagy nyomj a Mégse gombra.';$('exerr').scrollIntoView({block:'center'})}}else if(['lerr','berr','gerr'].some(i=>$(i).textContent&&!$(i).closest('[hidden]')))close();else if(!$('log').hidden&&mark()!==orig)commit(feel>0||added||!!clean(weeks[target.id]).log[target.d+target.k]);else if(!$('bodyd').hidden&&bmark()!==orig)bsave();else if(!$('goal').hidden&&gmark()!==orig)gsave();else close()};
 $('veil').onclick=leave;addEventListener('keydown',e=>{if(e.key==='Escape')leave()});addEventListener('resize',()=>{if(!$('pick').hidden)close()});
 $('opts').onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled||!target)return;
@@ -578,14 +586,14 @@ function plan(text){
    P.lists.push(cur={k,v:m[2].toUpperCase(),from:m[3],to:m[4],a:[]});mode='lista';return}
   if(mode==='lista'){cur.a.push(...read(s));return}
   if(mode==='terv'){
-   const m=s.replace(/\([^)]*\)/g,' ').replace(/^(\S{10}):/,'$1').match(/^(\d{4}-\d\d-\d\d)[\s,–-]+([^\s,:]+)(?:\s+([AB]))?((?:[\s,:–-]+\d+(?:[.,]\d+)?\s*(?:perc|p|km)\.?)*)\s*$/i),d=m&&date(m[1]),k=m&&typ(m[2]);
+   const m=s.replace(/\([^)]*\)/g,' ').replace(/^(\S{10}):/,'$1').match(/^(\d{4}-\d\d-\d\d)[\s,–-]+([^\s,:]+)(?:\s+([AB]))?((?:[\s,:–-]+\d+(?:[.,]\d+)?\s*(?:perc|p|km|db)\.?)*)\s*$/i),d=m&&date(m[1]),k=m&&typ(m[2]);
    if(!d||!k||m[3]&&!lift(k))bad(i,'nem értem: '+s.slice(0,60));
-   const n=u=>{const x=m[4].match(new RegExp('(\\d+(?:[.,]\\d+)?)\\s*'+u,'i'));return x?+x[1].replace(',','.'):0},min=n('p'),km=n('km');
-   if(min>1440||km>1000)bad(i,'túl nagy szám');if(P.days.some(x=>x.t===m[1]&&x.k===k))bad(i,T[k][0]+' erre a napra már szerepel');
-   P.days.push({t:m[1],d,k,v:(m[3]||'').toUpperCase(),min,km:cardio(k)?km:0});return}
+   const n=u=>{const x=m[4].match(new RegExp('(\\d+(?:[.,]\\d+)?)\\s*'+u,'i'));return x?+x[1].replace(',','.'):0},min=n('p'),km=n('km'),db=n('db');
+   if(min>1440||km>1000||db>10000)bad(i,'túl nagy szám');if(P.days.some(x=>x.t===m[1]&&x.k===k))bad(i,T[k][0]+' erre a napra már szerepel');
+   P.days.push({t:m[1],d,k,v:(m[3]||'').toUpperCase(),min,km:cardio(k)?km:0,db:k==='fekvo'?Math.round(db):0});return}
   if(mode==='célok'){
    const m=s.match(/^(\d{4}-\d\d)(-\d\d)?\s+(.+)$/),d=m&&date(m[1]+(m[2]||'-01'));if(!d)bad(i,'nem értem: '+s.slice(0,60));
-   const g={s:0,b:0,f:0};for(const x of m[3].split(/[,;]\s+/)){const y=x.match(/^(súlyzós|bicikli|futás)\s+(\d+(?:[.,]\d+)?)(\s*(km|edzés))?$/i);if(!y)bad(i,'nem értem: '+x.slice(0,40));g[{súlyzós:'s',bicikli:'b',futás:'f'}[low(y[1])]]=+y[2].replace(',','.')}
+   const g={s:0,b:0,f:0,p:0};for(const x of m[3].split(/[,;]\s+/)){const y=x.match(/^(súlyzós|bicikli|futás|fekvőtámasz)\s+(\d+(?:[.,]\d+)?)(\s*(km|edzés|db))?$/i);if(!y)bad(i,'nem értem: '+x.slice(0,40));g[{súlyzós:'s',bicikli:'b',futás:'f',fekvőtámasz:'p'}[low(y[1])]]=+y[2].replace(',','.')}
    P.goals.push({id:m[2]?wid(d):'honap-'+m[1],g});return}
   });
  if(!mode)throw new Error('Ez nem Rhythm-edzésterv. Lent látod, milyen formában kérd.');
@@ -602,7 +610,7 @@ function load(P){
   w.days[i]=w.days[i].filter(k=>{if(kept(w,i+k))return true;for(const f of['plan','ab','ex'])delete w[f][i+k];return false})}
  for(const p of P.days){
   const w=at(wid(p.d)),i=(p.d.getDay()+6)%7,x=i+p.k;if(w.days[i].includes(p.k))continue;
-  w.days[i].push(p.k);n++;if(p.min||p.km)w.plan[x]={min:p.min,km:p.km};
+  w.days[i].push(p.k);n++;if(p.min||p.km||p.db)w.plan[x]={min:p.min,km:p.km,...(p.db?{db:p.db}:{})};
   if(p.v){w.ab[x]=p.v;const l=P.lists.find(l=>l.from&&l.k===p.k&&l.v===p.v&&l.from<=p.t&&p.t<=l.to&&l.a.length);if(l)w.ex[x]=l.a}}
  for(const g of P.goals)at(g.id).goal=g.g;
  for(const id in C)weeks[id]=pack(id,C[id]);weeks.edzesek=t;
